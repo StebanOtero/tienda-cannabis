@@ -1,0 +1,27 @@
+package com.tienda.cannabis.exception;
+
+import java.util.List;
+import java.util.Map;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ResponseStatusException;
+
+@RestControllerAdvice
+public class ManejadorErrores {
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, Object>> datosInvalidos(MethodArgumentNotValidException ex) {
+        List<String> errores = ex.getBindingResult().getFieldErrors().stream()
+                .map(e -> e.getField() + ": " + e.getDefaultMessage())
+                .toList();
+        return ResponseEntity.badRequest().body(Map.of("ok", false, "errores", errores));
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, Object>> errorConEstado(ResponseStatusException ex) {
+        String mensaje = ex.getReason() != null ? ex.getReason() : "Error en la petición";
+        return ResponseEntity.status(ex.getStatusCode()).body(Map.of("ok", false, "error", mensaje));
+    }
+}

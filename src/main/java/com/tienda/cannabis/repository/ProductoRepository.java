@@ -10,4 +10,8 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     List<Producto> findByActivoTrue();
 
     Optional<Producto> findByIdAndActivoTrue(Integer id);
+
+    boolean existsByNombreIgnoreCase(String nombre);
+
+    boolean existsByNombreIgnoreCaseAndIdNot(String nombre, Integer id);
 }
