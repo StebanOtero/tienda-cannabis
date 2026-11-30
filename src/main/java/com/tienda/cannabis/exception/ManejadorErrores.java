@@ -31,6 +31,6 @@ public class ManejadorErrores {
     public ResponseEntity<Map<String, Object>> violacionDeIntegridad(DataIntegrityViolationException ex) {
         return ResponseEntity.status(409).body(Map.of(
                 "ok", false,
-                "error", "La operación no se pudo completar porque viola una restricción de la base de datos"));
+                "error", "La operación no se pudo completar porque viola una restricción de la base de datos."));
     }
 }
