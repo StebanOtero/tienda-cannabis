@@ -2,6 +2,8 @@ package com.tienda.cannabis.exception;
 
 import java.util.List;
 import java.util.Map;
+
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -23,5 +25,12 @@ public class ManejadorErrores {
     public ResponseEntity<Map<String, Object>> errorConEstado(ResponseStatusException ex) {
         String mensaje = ex.getReason() != null ? ex.getReason() : "Error en la petición";
         return ResponseEntity.status(ex.getStatusCode()).body(Map.of("ok", false, "error", mensaje));
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<Map<String, Object>> violacionDeIntegridad(DataIntegrityViolationException ex) {
+        return ResponseEntity.status(409).body(Map.of(
+                "ok", false,
+                "error", "La operación no se pudo completar porque viola una restricción de la base de datos"));
     }
 }

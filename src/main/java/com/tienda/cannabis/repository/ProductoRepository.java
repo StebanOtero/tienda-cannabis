@@ -14,4 +14,6 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     boolean existsByNombreIgnoreCase(String nombre);
 
     boolean existsByNombreIgnoreCaseAndIdNot(String nombre, Integer id);
+
+    long countByCategoriaId(Integer categoriaId);
 }
