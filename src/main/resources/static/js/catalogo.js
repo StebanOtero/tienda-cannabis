@@ -115,8 +115,7 @@ async function abrirDetalle(id) {
           ${p.aroma ? `<h4>Aroma</h4><p>${escapar(p.aroma)}</p>` : ""}
           ${p.cultivo ? `<h4>Cultivo</h4><p>${escapar(p.cultivo)}</p>` : ""}
 
-          <p class="advertencia">Solo para mayores de 18 años. Consumo responsable.
-            Prototipo educativo sin ventas reales.</p>
+          <p class="advertencia">Solo para mayores de 18 años. Consumo responsable.</p>
         </div>
       </div>`;
         detalle.showModal();

@@ -150,3 +150,43 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--acento); ou
 }
 .boton:hover { filter: brightness(1.1); }
 .boton.secundario { background: transparent; color: var(--texto); border: 1px solid var(--borde); }
+
+/* ---------- Administración ---------- */
+.pestanas { display: flex; gap: 0.5rem; margin: 1.5rem 0 1rem; border-bottom: 1px solid var(--borde); }
+.pestana {
+    background: none; border: 0; color: var(--suave); font: inherit;
+    padding: 0.6rem 1rem; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.pestana.activa { color: var(--texto); border-color: var(--acento); }
+
+.barra-herramientas { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
+.barra-herramientas input { max-width: 340px; }
+.barra-herramientas .boton { margin-left: auto; white-space: nowrap; }
+
+.tabla-envoltura { overflow-x: auto; border: 1px solid var(--borde); border-radius: 14px; background: var(--superficie); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+th { color: var(--suave); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--superficie-2); }
+td.descripcion { white-space: normal; min-width: 220px; color: var(--suave); }
+.acciones-fila { display: flex; gap: 0.5rem; justify-content: flex-end; }
+.vacio { text-align: center; color: var(--suave); padding: 2rem; }
+
+.boton.pequeno { padding: 0.35rem 0.8rem; font-size: 0.8rem; }
+.boton.peligro { background: transparent; color: var(--error); border: 1px solid var(--error); }
+
+/* Formularios */
+.modal.estrecho { width: min(480px, 94vw); }
+.formulario { padding: 1.75rem; }
+.formulario h2 { margin-bottom: 1rem; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1rem; }
+@media (max-width: 640px) { .campos { grid-template-columns: 1fr; } }
+.campos label { display: grid; gap: 0.3rem; font-size: 0.8rem; color: var(--suave); }
+.campos .ancho { grid-column: 1 / -1; }
+.errores {
+    background: rgba(217, 122, 108, 0.1); border: 1px solid var(--error); color: var(--error);
+    border-radius: 10px; padding: 0.7rem 1rem; margin-bottom: 1rem; font-size: 0.85rem;
+}
+.errores ul { margin: 0; padding-left: 1.1rem; }
+.acciones { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.4rem; }
