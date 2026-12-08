@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verde Sur · Catálogo</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="cabecera">
+    <a class="marca" href="index.html">Verde Sur</a>
+    <nav>
+        <a href="index.html" class="activo">Catálogo</a>
+        <a href="admin.html">Administración</a>
+    </nav>
+</header>
+
+<main class="contenedor">
+    <section class="portada">
+        <h1>Flores seleccionadas</h1>
+        <p>Fichas informativas con perfil de cannabinoides, aroma y tipo de cultivo.</p>
+    </section>
+
+    <section class="filtros" aria-label="Filtros">
+        <input id="buscador" type="search" placeholder="Buscar por nombre…">
+        <select id="filtro-cultivo">
+            <option value="">Todos los cultivos</option>
+            <option value="indoor">Indoor</option>
+            <option value="invernadero">Invernadero</option>
+            <option value="invernadero_vidrio">Invernadero de vidrio</option>
+            <option value="outdoor">Outdoor</option>
+        </select>
+        <select id="filtro-genetica">
+            <option value="">Toda genética</option>
+            <option value="indica">Indica</option>
+            <option value="sativa">Sativa</option>
+            <option value="hibrida">Híbrida</option>
+        </select>
+        <select id="orden">
+            <option value="nombre">Ordenar por nombre</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="cbd-desc">Mayor contenido de CBD</option>
+        </select>
+    </section>
+
+    <p id="estado" class="estado" role="status"></p>
+    <section id="rejilla" class="rejilla"></section>
+</main>
+
+<footer class="pie">
+    Prototipo educativo. No se realizan ventas reales; productos, marcas y precios son ficticios.
+</footer>
+
+<dialog id="detalle" class="modal"></dialog>
+
+<dialog id="edad" class="modal">
+    <div class="edad">
+        <h2>¿Eres mayor de 18 años?</h2>
+        <p>Este sitio contiene información sobre productos de cannabis y es solo para adultos.</p>
+        <div class="edad-botones">
+            <button id="edad-si" class="boton">Sí, soy mayor de edad</button>
+            <button id="edad-no" class="boton secundario">No</button>
+        </div>
+    </div>
+</dialog>
+
+<div id="aviso" class="aviso" role="status"></div>
+
+<script src="js/comun.js"></script>
+<script src="js/catalogo.js"></script>
+</body>
+</html>
